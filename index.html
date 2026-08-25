@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Chen - Portfolio & Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-bg: #fafafa;
+      --color-fg: #1a1a1a;
+      --color-muted: #6b7280;
+      --color-border: #e5e7eb;
+      --color-accent: #2563eb;
+      --color-accent-light: #dbeafe;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #0f0f0f;
+        --color-fg: #f5f5f5;
+        --color-muted: #9ca3af;
+        --color-border: #2d3748;
+        --color-accent: #60a5fa;
+        --color-accent-light: #1e3a8a;
+      }
+    }
+
+    body {
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--color-bg);
+      color: var(--color-fg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--color-fg);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--color-accent);
+    }
+
+    nav a.active {
+      color: var(--color-accent);
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 0.25rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    section {
+      scroll-margin-top: 80px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      margin-top: 3rem;
+    }
+
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero .subtitle {
+      font-size: 1.25rem;
+      color: var(--color-muted);
+      margin-bottom: 2rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--color-accent);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .cta-button.secondary {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-fg);
+      margin-left: 1rem;
+    }
+
+    .cta-button.secondary:hover {
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .portfolio-card {
+      background: var(--color-accent-light);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 1px solid var(--color-border);
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .portfolio-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .portfolio-content {
+      padding: 1.5rem;
+    }
+
+    .portfolio-content h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .portfolio-content p {
+      color: var(--color-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .portfolio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    .blog-posts {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .blog-card {
+      border-left: 3px solid var(--color-accent);
+      padding: 1.5rem;
+      background: var(--color-accent-light);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .blog-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transform: translateX(4px);
+    }
+
+    .blog-date {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .blog-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .blog-excerpt {
+      color: var(--color-muted);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .read-more {
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--color-bg);
+      border-radius: 8px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--color-muted);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--color-border);
+      color: var(--color-fg);
+    }
+
+    .blog-full h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .blog-full-date {
+      font-size: 0.95rem;
+      color: var(--color-muted);
+      margin-bottom: 2rem;
+    }
+
+    .blog-full-content {
+      line-height: 1.8;
+    }
+
+    .blog-full-content p {
+      margin-bottom: 1.5rem;
+    }
+
+    footer {
+      background: var(--color-accent-light);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links a {
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+      color: var(--color-fg);
+    }
+
+    .footer-text {
+      color: var(--color-muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        gap: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      nav a {
+        font-size: 0.85rem;
+      }
+
+      .container {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Alex Chen</div>
+      <ul>
+        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="#blog" class="nav-link">Blog</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Creative Developer & Designer</h1>
+    <p class="subtitle">Building beautiful, functional digital experiences</p>
+    <button class="cta-button" onclick="document.getElementById('portfolio').scrollIntoView({behavior: 'smooth'})">View My Work</button>
+    <button class="cta-button secondary" onclick="document.getElementById('blog').scrollIntoView({behavior: 'smooth'})">Read My Blog</button>
+  </div>
+
+  <div class="container">
+    <section id="portfolio">
+      <h2 class="section-title">Featured Work</h2>
+      <div class="portfolio-grid">
+        <div class="portfolio-card" onclick="alert('Project details: This responsive web app helps teams collaborate in real-time. Built with React, Node.js, and WebSockets.')">
+          <div class="portfolio-image">🚀</div>
+          <div class="portfolio-content">
+            <h3>Collaborative Design Tool</h3>
+            <p>Real-time collaboration platform for design teams</p>
+            <div class="portfolio-tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">WebSockets</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="alert('Project details: A modern e-commerce platform with a focus on user experience and performance. Includes advanced filtering and personalized recommendations.')">
+          <div class="portfolio-image">🛍️</div>
+          <div class="portfolio-content">
+            <h3>E-Commerce Platform</h3>
+            <p>Modern shopping experience with AI recommendations</p>
+            <div class="portfolio-tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">Stripe</span>
+              <span class="tag">AI</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-card" onclick="alert('Project details: Analytics dashboard providing real-time insights and visualizations. Tracks user behavior, conversion funnels, and revenue metrics.')">
+          <div class="portfolio-image">📊</div>
+          <div class="portfolio-content">
+            <h3>Analytics Dashboard</h3>
+            <p>Real-time data visualization and reporting</p>
+            <div class="portfolio-tags">
+              <span class="tag">D3.js</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">TypeScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <h2 class="section-title">Latest Articles</h2>
+      <div class="blog-posts" id="blogList"></div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Get In Touch</h2>
+      <div style="text-align: center; padding: 2rem 0;">
+        <p style="font-size: 1.1rem; margin-bottom: 2rem; color: var(--color-muted);">
+          I'd love to hear about your project. Feel free to reach out!
+        </p>
+        <div class="social-links">
+          <a href="mailto:hello@example.com">Email</a>
+          <a href="https://twitter.com" target="_blank">Twitter</a>
+          <a href="https://github.com" target="_blank">GitHub</a>
+          <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <p class="footer-text">© 2026 Alex Chen. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="blogModal" class="modal" onclick="closeBlogModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeBlogModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const blogPosts = [
+      {
+        id: 1,
+        title: "Building Scalable React Applications",
+        date: "Aug 20, 2026",
+        excerpt: "Learn the best practices for structuring large React applications, managing state effectively, and optimizing performance.",
+        content: `<div class="blog-full">
+          <h2>Building Scalable React Applications</h2>
+          <div class="blog-full-date">August 20, 2026</div>
+          <div class="blog-full-content">
+            <p>As React applications grow in complexity, maintaining clean architecture becomes increasingly important. In this article, we'll explore strategies for building scalable React apps that are maintainable and performant.</p>
+            <p>One of the fundamental principles is component composition. Rather than creating large, monolithic components, break your UI into smaller, reusable pieces. Each component should have a single responsibility and be easy to test.</p>
+            <p>State management is another critical aspect. While React's built-in hooks work well for simple cases, larger applications benefit from predictable state management solutions. Consider libraries like Redux or Zustand for complex state requirements.</p>
+            <p>Performance optimization shouldn't be an afterthought. Use React.memo, useMemo, and useCallback appropriately to avoid unnecessary re-renders. Profile your application regularly to identify bottlenecks.</p>
+            <p>Finally, invest in proper testing and documentation. These often determine the success of long-term projects and make onboarding new team members much smoother.</p>
+          </div>
+        </div>`
+      },
+      {
+        id: 2,
+        title: "The Future of Web Design",
+        date: "Aug 15, 2026",
+        excerpt: "Exploring emerging trends in web design, from AI-assisted design tools to immersive web experiences.",
+        content: `<div class="blog-full">
+          <h2>The Future of Web Design</h2>
+          <div class="blog-full-date">August 15, 2026</div>
+          <div class="blog-full-content">
+            <p>Web design is evolving rapidly. With new technologies and user expectations constantly changing, designers need to stay ahead of the curve.</p>
+            <p>AI is revolutionizing design workflows. Tools that can generate layouts, suggest color palettes, and optimize user interfaces are becoming mainstream. However, human creativity and empathy remain irreplaceable.</p>
+            <p>Immersive experiences are becoming more accessible. WebGL and WebXR enable interactive 3D experiences directly in the browser without requiring downloads or plugins.</p>
+            <p>Accessibility is no longer optional—it's a fundamental requirement. Designing for everyone, regardless of ability, creates better products for all users.</p>
+            <p>The shift toward darker themes, variable typography, and dynamic interfaces shows that modern design is about creating adaptive, personalized experiences that respond to user preferences and context.</p>
+          </div>
+        </div>`
+      },
+      {
+        id: 3,
+        title: "TypeScript Tips and Tricks",
+        date: "Aug 10, 2026",
+        excerpt: "Advanced TypeScript techniques to improve code quality, maintainability, and developer productivity.",
+        content: `<div class="blog-full">
+          <h2>TypeScript Tips and Tricks</h2>
+          <div class="blog-full-date">August 10, 2026</div>
+          <div class="blog-full-content">
+            <p>TypeScript has become the go-to choice for building robust JavaScript applications. Here are some advanced techniques to level up your TypeScript skills.</p>
+            <p>Utility types like Partial, Pick, and Omit can dramatically reduce boilerplate code. They allow you to transform types in powerful ways without repeating yourself.</p>
+            <p>Generics enable you to write flexible, reusable code that works with any data type while maintaining type safety. Master generic constraints for even more powerful abstractions.</p>
+            <p>Type guards and type predicates help narrow types safely. Using typeof, instanceof, and custom predicates makes your code more predictable and easier to debug.</p>
+            <p>Decorators and metadata reflection open up possibilities for framework development and advanced patterns. While still experimental, they're incredibly powerful for reducing boilerplate.</p>
+          </div>
+        </div>`
+      }
+    ];
+
+    function renderBlogPosts() {
+      const blogList = document.getElementById('blogList');
+      blogList.innerHTML = blogPosts.map(post => `
+        <div class="blog-card" onclick="openBlogModal(${post.id})">
+          <div class="blog-date">${post.date}</div>
+          <h3>${post.title}</h3>
+          <p class="blog-excerpt">${post.excerpt}</p>
+          <a href="#" class="read-more" onclick="event.preventDefault(); openBlogModal(${post.id})">Read Article →</a>
+        </div>
+      `).join('');
+    }
+
+    function openBlogModal(postId) {
+      const post = blogPosts.find(p => p.id === postId);
+      if (post) {
+        document.getElementById('modalBody').innerHTML = post.content;
+        document.getElementById('blogModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeBlogModal(event) {
+      if (event && event.target.id !== 'blogModal') return;
+      document.getElementById('blogModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBlogModal();
+    });
+
+    // Active nav link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const portfolio = document.getElementById('portfolio').offsetTop;
+      const blog = document.getElementById('blog').offsetTop;
+      const contact = document.getElementById('contact').offsetTop;
+      const scrollPos = window.scrollY + 100;
+
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+      if (scrollPos < blog) {
+        document.querySelector('a[href="#portfolio"]').classList.add('active');
+      } else if (scrollPos < contact) {
+        document.querySelector('a[href="#blog"]').classList.add('active');
+      } else {
+        document.querySelector('a[href="#contact"]').classList.add('active');
+      }
+    });
+
+    renderBlogPosts();
+  </script>
+</body>
+</html>
